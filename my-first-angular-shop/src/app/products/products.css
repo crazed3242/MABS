@@ -1,0 +1,123 @@
+.products {
+  padding: 4rem;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  border-left: 8px solid var(--abibas-black);
+  padding-left: 1rem;
+}
+
+/* Slider container for arrows */
+.slider-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Horizontal scroll grid */
+.grid {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 1rem;
+  /* Hide scrollbar for cleaner look (optional) */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* Product card */
+.shoe-card {
+  flex: 0 0 250px;
+  background: var(--abibas-gray);
+  padding: 1rem;
+  transition: background 0.3s;
+  cursor: pointer;
+}
+
+.shoe-card:not(.out-of-stock):hover {
+  background: #e8e8e8;
+}
+
+
+
+.shoe-info h3 {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.price {
+  font-weight: 800;
+  color: var(--accent-blue);
+}
+
+/* Arrow buttons */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.slider-btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.slider-btn.left {
+  left: -20px;
+}
+
+.slider-btn.right {
+  right: -20px;
+}
+
+@media (max-width: 768px) {
+  .slider-btn.left {
+    left: 5px;
+  }
+  .slider-btn.right {
+    right: 5px;
+  }
+}
+
+/* Hide label by default */
+.stock-label {
+  margin-top: 0.5rem;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* Only apply hover styling to out-of-stock cards */
+.shoe-card.out-of-stock:hover {
+  background: #ff4d4d;
+  color: white;
+}
+
+.shoe-card.out-of-stock:hover .price {
+  color: white;
+}
+
+/* Show label only when hovering AND out-of-stock */
+.shoe-card.out-of-stock:hover .stock-label {
+  opacity: 1;
+}

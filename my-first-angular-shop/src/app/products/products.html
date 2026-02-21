@@ -1,0 +1,62 @@
+<!-- Sales Section -->
+<section class="products" id="sales">
+  <h2 class="section-title">Sales</h2>
+  <div class="slider-container">
+    <button class="slider-btn left" (click)="scrollLeft(salesGrid)">←</button>
+    <div class="grid" #salesGrid>
+      <div class="shoe-card"
+           *ngFor="let shoe of salesProducts"
+           [ngClass]="{ 'out-of-stock': !shoe.inStock }">
+        <img [src]="'images/' + shoe.image" alt="{{ shoe.name }}" class="shoe-image">
+        <div class="shoe-info">
+          <h3>{{ shoe.name }}</h3>
+          <p class="price">{{ shoe.price }}</p>
+          <p class="stock-label">Out of Stock</p>
+        </div>
+      </div>
+    </div>
+    <button class="slider-btn right" (click)="scrollRight(salesGrid)">→</button>
+  </div>
+</section>
+
+<!-- Men Section -->
+<section class="products" id="men">
+  <h2 class="section-title">Men</h2>
+  <div class="slider-container">
+    <button class="slider-btn left" (click)="scrollLeft(menGrid)">←</button>
+    <div class="grid" #menGrid>
+      <div class="shoe-card"
+           *ngFor="let shoe of menProducts"
+           [ngClass]="{ 'out-of-stock': !shoe.inStock }">
+        <img [src]="'images/' + shoe.image" alt="{{ shoe.name }}" class="shoe-image">
+        <div class="shoe-info">
+          <h3>{{ shoe.name }}</h3>
+          <p class="price">{{ shoe.price }}</p>
+          <p class="stock-label">Out of Stock</p>
+        </div>
+      </div>
+    </div>
+    <button class="slider-btn right" (click)="scrollRight(menGrid)">→</button>
+  </div>
+</section>
+
+<!-- Women Section -->
+<section class="products" id="women">
+  <h2 class="section-title">Women</h2>
+  <div class="slider-container">
+    <button class="slider-btn left" (click)="scrollLeft(womenGrid)">←</button>
+    <div class="grid" #womenGrid>
+      <div class="shoe-card"
+           *ngFor="let shoe of womenProducts"
+           [ngClass]="{ 'out-of-stock': !shoe.inStock }">
+        <img [src]="'images/' + shoe.image" alt="{{ shoe.name }}" class="shoe-image">
+        <div class="shoe-info">
+          <h3>{{ shoe.name }}</h3>
+          <p class="price">{{ shoe.price }}</p>
+          <p class="stock-label">Out of Stock</p>
+        </div>
+      </div>
+    </div>
+    <button class="slider-btn right" (click)="scrollRight(womenGrid)">→</button>
+  </div>
+</section>

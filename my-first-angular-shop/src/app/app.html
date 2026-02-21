@@ -78,69 +78,20 @@
     transform: scale(1.05);
   }
 
-  /* Product Grid */
-  .products {
-    padding: 4rem;
-  }
+  a {
+  cursor: pointer;
+}
 
-  .section-title {
-    font-size: 2rem;
-    margin-bottom: 2rem;
-    text-transform: uppercase;
-    border-left: 8px solid var(--abibas-black);
-    padding-left: 1rem;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-  }
-
-  .shoe-card {
-    background: var(--abibas-gray);
-    padding: 1rem;
-    transition: background 0.3s;
-    cursor: pointer;
-  }
-
-  .shoe-card:hover {
-    background: #e8e8e8;
-  }
-
-  .shoe-img {
-    width: 100%;
-    height: 200px;
-    object-fit: contain;
-    margin-bottom: 1rem;
-  }
-
-  .shoe-info h3 {
-    margin: 0.5rem 0;
-    font-size: 1.1rem;
-  }
-
-  .price {
-    font-weight: 800;
-    color: var(--accent-blue);
-  }
-
-  @media (max-width: 768px) {
-    .hero { grid-template-columns: 1fr; padding: 2rem; }
-    .hero-text h1 { font-size: 3rem; }
-    nav { padding: 1rem 2rem; }
-  }
 </style>
 
 <main>
   <nav>
     <div class="logo">abibas</div>
     <div class="nav-links">
-      <a href="#">Men</a>
-      <a href="#">Women</a>
-      <a href="#">Kids</a>
-      <a href="#">Sale</a>
-    </div>
+<a (click)="scrollTo('men')">Men</a>
+<a (click)="scrollTo('women')">Women</a>
+<a (click)="scrollTo('sales')">Sale</a>
+</div>
   </nav>
 
   <section class="hero">
@@ -150,28 +101,11 @@
       <a href="#shop" class="cta-button">SHOP THE COLLECTION →</a>
     </div>
     <div class="hero-image">
-      <img src="abad.png"  style="width: 100%; transform: (-15deg)rotate;">
+      <img src="abad.webp" style="width: 100%; transform: rotate(-15deg);">
     </div>
   </section>
 
-  <section class="products" id="shop">
-    <h2 class="section-title">New Arrivals</h2>
-    <div class="grid">
-      @for (shoe of [
-        { name: 'Abibas Ultraboost 5.0', price: '$180', img: 'https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/fb44e661bc2b4c2ca367a739d1f03e69_9366/Ultraboost_1.0_Shoes_Black_HQ4199_01_standard.jpg' },
-        { name: 'Abibas Superstar Classic', price: '$100', img: 'https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/af360f7960324835948f95f403f07a41_9366/Superstar_Shoes_White_IF3622_01_standard.jpg' },
-        { name: 'Abibas NMD_R1', price: '$150', img: 'https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/76d6f6e812544cb4906f235171e16f5c_9366/NMD_R1_Shoes_Black_GZ9256_01_standard.jpg' },
-        { name: 'Abibas Forum Low', price: '$110', img: 'https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/295055b8ef92484594f8664177264a4b_9366/Forum_Low_Shoes_White_FY7755_01_standard.jpg' }
-      ]; track shoe.name) {
-        <div class="shoe-card">
-          <div class="shoe-info">
-            <h3>{{ shoe.name }}</h3>
-            <p class="price">{{ shoe.price }}</p>
-          </div>
-        </div>
-      }
-    </div>
-  </section>
+<app-products></app-products>
 </main>
 
 <router-outlet />
