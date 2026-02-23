@@ -1,0 +1,128 @@
+<style>
+  :host {
+    --abibas-black: #000000;
+    --abibas-white: #ffffff;
+    --abibas-gray: #f5f5f5;
+    --accent-blue: #007bc4;
+    --font-main: 'Inter', sans-serif;
+  }
+
+  main {
+    font-family: var(--font-main);
+    color: var(--abibas-black);
+    background-color: var(--abibas-white);
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    border-bottom: 1px solid var(--abibas-gray);
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 100;
+  }
+
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    text-transform: lowercase;
+    font-style: italic;
+    cursor: pointer;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-links a {
+    margin-left: 2rem;
+    text-decoration: none;
+    color: var(--abibas-black);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .cart-icon {
+    margin-left: 2rem;
+    position: relative;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    transition: opacity 0.2s;
+  }
+
+  .cart-icon:hover { opacity: 0.7; }
+
+  .cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: #007bc4;
+    color: #fff;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  a { cursor: pointer; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+  }
+
+  nav {
+  padding: clamp(1rem, 2.5vw, 1.5rem) clamp(1.5rem, 4vw, 4rem);
+}
+
+.hero-text h1 {
+  font-size: clamp(2rem, 5vw, 5rem);
+}
+
+@media (max-width: 600px) {
+  .nav-links a {
+    margin-left: 1rem;
+    font-size: 0.75rem;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+  }
+}
+</style>
+
+<main>
+  <nav>
+    <div class="logo" (click)="goHome()">abibas</div>
+    <div class="nav-links">
+      <a (click)="scrollTo('sales')">Sale</a>
+      <a (click)="scrollTo('men')">Men</a>
+      <a (click)="scrollTo('women')">Women</a>
+      <button class="cart-icon" (click)="goCart()" title="View Cart">
+  🛒
+  <span class="cart-badge" *ngIf="cartService.totalCount() > 0">
+    {{ cartService.totalCount() }}
+  </span>
+</button>
+    </div>
+  </nav>
+
+  <router-outlet></router-outlet>
+</main>

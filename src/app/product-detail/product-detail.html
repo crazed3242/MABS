@@ -1,0 +1,120 @@
+<div class="detail-page">
+
+  <button class="back-btn" (click)="goBack()">
+    <span class="back-arrow">←</span>
+    <span>Back to Shop</span>
+  </button>
+
+  <ng-container *ngIf="product; else loading">
+    <div class="detail-container">
+
+      <!-- LEFT: Image Panel -->
+      <div class="product-left">
+        <div class="image-stage">
+          <div class="image-bg-accent"></div>
+          <img [src]="product.image" [alt]="product.name" class="detail-image">
+          <div class="image-label">
+            <span class="label-tag">{{ product.price }}</span>
+          </div>
+        </div>
+
+        <div class="product-meta">
+          <div class="meta-badge in-stock">
+            <span class="dot"></span> In Stock — Ready to Ship
+          </div>
+          <h1 class="product-name">{{ product.name }}</h1>
+          <p class="product-price">{{ product.price }}</p>
+          <p class="product-desc">
+            Engineered for the streets and the track. Premium materials, superior cushioning, and a silhouette built to turn heads wherever you go.
+          </p>
+          <div class="product-tags">
+            <span class="tag">Free Shipping</span>
+            <span class="tag">30-Day Returns</span>
+            <span class="tag">Authentic</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Purchase Panel -->
+      <div class="product-right">
+
+        <!-- Step 1: Size -->
+        <div class="step-block">
+          <div class="step-header">
+            <span class="step-number">01</span>
+            <h3 class="step-title">Choose Your Size</h3>
+          </div>
+          <div class="size-grid">
+            <button
+              class="size-btn"
+              *ngFor="let pair of sizePairs"
+              [class.selected]="selectedSizeEU === pair.eu"
+              (click)="selectSize(pair)">
+              <span class="size-eu">{{ pair.eu }}</span>
+              <span class="size-us">US {{ pair.us }}</span>
+            </button>
+          </div>
+          <div class="selected-size-display" *ngIf="selectedSizeEU">
+            ✓ Selected: <strong>EU {{ selectedSizeEU }} / US {{ selectedSizeUS }}</strong>
+          </div>
+          <p class="error-msg" *ngIf="sizeError">⚠ Please select a size to continue.</p>
+        </div>
+
+        <div class="step-divider"></div>
+
+        <!-- Step 2: Actions -->
+        <div class="step-block">
+          <div class="step-header">
+            <span class="step-number">02</span>
+            <h3 class="step-title">Complete Purchase</h3>
+          </div>
+
+          <div class="order-summary" *ngIf="selectedSizeEU">
+            <div class="summary-row">
+              <span>{{ product.name }}</span>
+              <span>{{ product.price }}</span>
+            </div>
+            <div class="summary-row">
+              <span>Size</span>
+              <span>EU {{ selectedSizeEU }} / US {{ selectedSizeUS }}</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span class="free-tag">FREE</span>
+            </div>
+            <div class="summary-total">
+              <span>Total</span>
+              <span>{{ product.price }}</span>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button class="btn-cart" (click)="addToCart()" [class.success]="addedToCart">
+              <span class="btn-inner" *ngIf="!addedToCart">
+                <i class="cart-icon-btn">🛒</i> Add to Cart
+              </span>
+              <span class="btn-inner success-inner" *ngIf="addedToCart">
+                ✓ Added to Cart!
+              </span>
+            </button>
+            <button class="btn-checkout" (click)="checkout()">
+              <span>Checkout Now</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+
+          <p class="secure-note">🔒 Secure checkout · SSL encrypted · Safe payments</p>
+        </div>
+
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #loading>
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading product...</p>
+    </div>
+  </ng-template>
+
+</div>

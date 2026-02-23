@@ -1,0 +1,462 @@
+.products {
+  padding: 4rem;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  border-left: 8px solid var(--abibas-black);
+  padding-left: 1rem;
+}
+
+/* Slider container for arrows */
+.slider-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Horizontal scroll grid */
+.grid {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 1rem;
+  /* Hide scrollbar for cleaner look (optional) */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* Product card */
+.shoe-card {
+  flex: 0 0 250px;
+  background: var(--abibas-gray);
+  padding: 1rem;
+  transition: background 0.3s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.shoe-card:not(.out-of-stock):hover {
+  background: #e8e8e8;
+}
+
+/* Image container for better control */
+.image-container {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+/* Image styles */
+.shoe-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: filter 0.3s ease;
+}
+
+.shoe-info h3 {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.price {
+  font-weight: 800;
+  color: var(--accent-blue);
+}
+
+/* Arrow buttons */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.slider-btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.slider-btn.left {
+  left: -20px;
+}
+
+.slider-btn.right {
+  right: -20px;
+}
+
+@media (max-width: 768px) {
+  .slider-btn.left {
+    left: 5px;
+  }
+  .slider-btn.right {
+    right: 5px;
+  }
+}
+
+/* Hide label by default */
+.stock-label {
+  margin-top: 0.5rem;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* Only apply hover styling to out-of-stock cards */
+.shoe-card.out-of-stock:hover {
+  background: #ff4d4d;
+  color: white;
+}
+
+.shoe-card.out-of-stock:hover .price {
+  color: white;
+}
+
+/* Show label only when hovering AND out-of-stock */
+.shoe-card.out-of-stock:hover .stock-label {
+  opacity: 1;
+}
+
+/* Smooth transition for better UX */
+.shoe-image {
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+/* Out-of-stock hover effect */
+.shoe-card.out-of-stock:hover .shoe-image {
+  filter: hue-rotate(340deg) saturate(200%) brightness(80%);
+  opacity: 0.9;
+}
+
+/* Out of Stock Modal */
+.oos-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.oos-modal {
+  background: #fff;
+  padding: 3rem;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.oos-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #999;
+  transition: color 0.2s;
+}
+
+.oos-close:hover { color: #000; }
+.oos-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+.oos-modal h2 {
+  font-size: 1.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+}
+
+.oos-modal p { color: #333; margin: 0 0 0.5rem; }
+.oos-sub { color: #777; font-size: 0.9rem; margin-bottom: 1.5rem !important; }
+
+.oos-btn {
+  padding: 0.8rem 2rem;
+  background: #000;
+  color: #fff;
+  border: none;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.oos-btn:hover { background: #007bc4; }
+.shoe-card { cursor: pointer; }
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 4rem;
+  background: #f5f5f5;
+}
+
+.hero-text h1 {
+  font-size: 5rem;
+  line-height: 0.9;
+  margin-bottom: 1.5rem;
+  font-weight: 800;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  max-width: 400px;
+}
+
+.cta-button {
+  background: #000;
+  color: #fff;
+  padding: 1rem 2.5rem;
+  text-decoration: none;
+  font-weight: 700;
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.cta-button:hover { transform: scale(1.05); }
+
+/* Footer */
+.footer {
+  background: #1a1a1a;
+  color: #ffffff;
+  padding: 4rem 4rem 2rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.footer-brand h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+}
+
+.footer-brand p { color: #b0b0b0; line-height: 1.6; font-size: 0.95rem; }
+
+.footer-links ul { list-style: none; padding: 0; }
+.footer-links li { margin-bottom: 0.8rem; }
+.footer-links a { color: #b0b0b0; text-decoration: none; transition: color 0.3s; display: inline-block; }
+.footer-links a:hover { color: #fff; }
+
+.footer-contact p { margin: 0.8rem 0; color: #b0b0b0; display: flex; align-items: center; gap: 10px; }
+.footer-contact a { color: #b0b0b0; text-decoration: none; }
+.footer-contact a:hover { color: #fff; }
+
+.icons { display: flex; gap: 1rem; margin-bottom: 2rem; }
+.icons a {
+  color: #fff;
+  background: #333;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+.icons a:hover { background: #fff; color: #1a1a1a; transform: translateY(-3px); }
+
+.newsletter h4 { margin-bottom: 1rem; color: #fff; font-size: 1rem; }
+.newsletter-form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.newsletter-form input { flex: 1; min-width: 200px; padding: 0.8rem; border: none; border-radius: 5px; background: #333; color: #fff; }
+.newsletter-form input::placeholder { color: #888; }
+.newsletter-form button { padding: 0.8rem 1.5rem; background: #fff; color: #1a1a1a; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; }
+.newsletter-form button:hover { background: #ccc; }
+
+.payment-methods { text-align: center; margin: 3rem 0 2rem; padding-top: 2rem; border-top: 1px solid #333; }
+.payment-methods p { color: #b0b0b0; margin-bottom: 1rem; font-size: 0.9rem; }
+.payment-methods i { font-size: 2rem; margin: 0 0.5rem; color: #b0b0b0; }
+.payment-methods i:hover { color: #fff; }
+
+.footer-bottom { text-align: center; font-size: 0.9rem; color: #b0b0b0; padding-top: 2rem; }
+.footer-bottom a { color: #b0b0b0; text-decoration: none; }
+.footer-bottom a:hover { color: #fff; }
+
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; padding: 2rem; }
+  .hero-text h1 { font-size: 3rem; }
+  .footer { padding: 3rem 2rem; }
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 4rem;
+  background: #f5f5f5;
+  min-height: 500px;
+}
+
+.hero-text h1 {
+  font-size: 5rem;
+  line-height: 0.9;
+  margin-bottom: 1.5rem;
+  font-weight: 800;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  max-width: 400px;
+}
+
+.cta-button {
+  background: #000;
+  color: #fff;
+  padding: 1rem 2.5rem;
+  text-decoration: none;
+  font-weight: 700;
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.cta-button:hover { transform: scale(1.05); }
+
+/* Hero Image + Slideshow */
+.hero-image {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slideshow {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+}
+
+.slide-1 {
+  animation: slideShow 12s infinite;
+}
+
+.slide-2 {
+  animation: slideShow 12s infinite;
+  animation-delay: 6s;
+}
+
+@keyframes slideShow {
+  0%   { opacity: 0; transform: translateX(60px); }
+  5%   { opacity: 1; transform: translateX(0); }
+  45%  { opacity: 1; transform: translateX(0); }
+  50%  { opacity: 0; transform: translateX(-60px); }
+  100% { opacity: 0; transform: translateX(-60px); }
+}
+
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; padding: 2rem; }
+  .hero-text h1 { font-size: 3rem; }
+  .hero-image { height: 280px; }
+}
+
+/* ─── RESPONSIVE / ZOOM FIX ─── */
+* { box-sizing: border-box; }
+
+.hero {
+  grid-template-columns: 1fr 1fr;
+  padding: clamp(1.5rem, 4vw, 4rem);
+}
+
+.hero-text h1 {
+  font-size: clamp(2rem, 5vw, 5rem);
+}
+
+.hero-text p {
+  font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+}
+
+.hero-image {
+  height: clamp(220px, 35vw, 420px);
+}
+
+.section-title {
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
+}
+
+.products {
+  padding: clamp(1.5rem, 4vw, 4rem);
+}
+
+.shoe-card {
+  flex: 0 0 clamp(160px, 20vw, 250px);
+}
+
+.image-container {
+  height: clamp(120px, 15vw, 200px);
+}
+
+.footer {
+  padding: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 4vw, 4rem) 2rem;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image {
+    height: clamp(200px, 50vw, 350px);
+  }
+}

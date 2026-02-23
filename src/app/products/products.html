@@ -1,0 +1,157 @@
+<!-- Hero -->
+<!-- Hero Slideshow -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>IMPOSSIBLE IS <br>NOTHING-ISH.</h1>
+    <p>Step into the future of footwear with the all-new Abibas collection. Style, comfort, and four stripes (because three wasn't enough).</p>
+    <a href="#shop" class="cta-button">SHOP THE COLLECTION →</a>
+  </div>
+  <div class="hero-image">
+    <div class="slideshow">
+      <img src="abad.webp" class="slide slide-1" alt="Abibas Hero 1">
+      <img src="abad1.webp" class="slide slide-2" alt="Abibas Hero 2">
+    </div>
+  </div>
+</section>
+
+<!-- Out of Stock Modal -->
+<div class="oos-overlay" *ngIf="outOfStockProduct" (click)="closeModal()">
+  <div class="oos-modal" (click)="$event.stopPropagation()">
+    <button class="oos-close" (click)="closeModal()">✕</button>
+    <div class="oos-icon">😢</div>
+    <h2>Out of Stock</h2>
+    <p><strong>{{ outOfStockProduct }}</strong> is currently unavailable.</p>
+    <p class="oos-sub">Check back soon or browse our other styles!</p>
+    <button class="oos-btn" (click)="closeModal()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- Sales Section -->
+<section class="products" id="sales">
+  <h2 class="section-title">Sales</h2>
+  <div class="slider-container">
+    <button class="slider-btn left" (click)="scrollLeft(salesGrid)">←</button>
+    <div class="grid" #salesGrid>
+      <div class="shoe-card"
+           *ngFor="let shoe of salesProducts"
+           [ngClass]="{ 'out-of-stock': !shoe.inStock }"
+           (click)="onProductClick(shoe)">
+        <div class="image-container">
+          <img [src]="shoe.image" class="shoe-image" [alt]="shoe.name">
+        </div>
+        <div class="shoe-info">
+          <h3>{{ shoe.name }}</h3>
+          <p class="price">{{ shoe.price }}</p>
+          <p class="stock-label" *ngIf="shoe.inStock; else outStock1">Available</p>
+          <ng-template #outStock1><p class="stock-label out">Out of Stock</p></ng-template>
+        </div>
+      </div>
+    </div>
+    <button class="slider-btn right" (click)="scrollRight(salesGrid)">→</button>
+  </div>
+</section>
+
+<!-- Men Section -->
+<section class="products" id="men">
+  <h2 class="section-title">Men</h2>
+  <div class="slider-container">
+    <button class="slider-btn left" (click)="scrollLeft(menGrid)">←</button>
+    <div class="grid" #menGrid>
+      <div class="shoe-card"
+           *ngFor="let shoe of menProducts"
+           [ngClass]="{ 'out-of-stock': !shoe.inStock }"
+           (click)="onProductClick(shoe)">
+        <div class="image-container">
+          <img [src]="shoe.image" class="shoe-image" [alt]="shoe.name">
+        </div>
+        <div class="shoe-info">
+          <h3>{{ shoe.name }}</h3>
+          <p class="price">{{ shoe.price }}</p>
+          <p class="stock-label" *ngIf="shoe.inStock; else outStock2">Available</p>
+          <ng-template #outStock2><p class="stock-label out">Out of Stock</p></ng-template>
+        </div>
+      </div>
+    </div>
+    <button class="slider-btn right" (click)="scrollRight(menGrid)">→</button>
+  </div>
+</section>
+
+<!-- Women Section -->
+<section class="products" id="women">
+  <h2 class="section-title">Women</h2>
+  <div class="slider-container">
+    <button class="slider-btn left" (click)="scrollLeft(womenGrid)">←</button>
+    <div class="grid" #womenGrid>
+      <div class="shoe-card"
+           *ngFor="let shoe of womenProducts"
+           [ngClass]="{ 'out-of-stock': !shoe.inStock }"
+           (click)="onProductClick(shoe)">
+        <div class="image-container">
+          <img [src]="shoe.image" class="shoe-image" [alt]="shoe.name">
+        </div>
+        <div class="shoe-info">
+          <h3>{{ shoe.name }}</h3>
+          <p class="price">{{ shoe.price }}</p>
+          <p class="stock-label" *ngIf="shoe.inStock; else outStock3">Available</p>
+          <ng-template #outStock3><p class="stock-label out">Out of Stock</p></ng-template>
+        </div>
+      </div>
+    </div>
+    <button class="slider-btn right" (click)="scrollRight(womenGrid)">→</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h2>ABIBAS</h2>
+      <p>Your premier destination for authentic sportswear and urban fashion. Quality meets style since 2026.</p>
+    </div>
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h3>Contact</h3>
+      <p>📞 <a href="tel:09283810699">0928 381 0699</a></p>
+      <p>✉️ <a href="mailto:support@abibas.com">support@abibas.com</a></p>
+      <p>📍 123 Fashion Street, Manila, Philippines</p>
+      <p>🕒 Mon-Sat: 9AM - 8PM</p>
+    </div>
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <div class="icons">
+        <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://x.com/" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/" target="_blank"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+      </div>
+      <div class="newsletter">
+        <h4>Subscribe to our newsletter</h4>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Your email address">
+          <button type="button">Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="payment-methods">
+    <p>We Accept:</p>
+    <i class="fab fa-cc-visa"></i>
+    <i class="fab fa-cc-mastercard"></i>
+    <i class="fab fa-cc-paypal"></i>
+    <i class="fab fa-cc-amex"></i>
+    <i class="fab fa-cc-discover"></i>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Abibas. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+  </div>
+</footer>
